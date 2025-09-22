@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Flores Amarillas 🌼</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #00ff44;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    /* Mensaje superior */
+    h1 {
+      position: fixed;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2rem;
+      color: #d17f00;
+      text-shadow: 2px 2px 4px #fff;
+      z-index: 10;
+    }
+
+    /* Imagen en el centro */
+    .custom-image {
+      position: fixed;
+      top: 100px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 250px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      z-index: 10;
+    }
+
+    /* Contenedor de audio */
+    .audio-player {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+    }
+
+    /* Flores animadas */
+    .flower {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      animation: float 10s linear infinite;
+      opacity: 0.9;
+    }
+
+    .petal {
+      width: 15px;
+      height: 15px;
+      background: yellow;
+      border-radius: 50%;
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      transform-origin: center;
+    }
+
+    .petal:nth-child(1) { transform: rotate(0deg) translate(20px); }
+    .petal:nth-child(2) { transform: rotate(60deg) translate(20px); }
+    .petal:nth-child(3) { transform: rotate(120deg) translate(20px); }
+    .petal:nth-child(4) { transform: rotate(180deg) translate(20px); }
+    .petal:nth-child(5) { transform: rotate(240deg) translate(20px); }
+    .petal:nth-child(6) { transform: rotate(300deg) translate(20px); }
+
+    .center {
+      width: 14px;
+      height: 14px;
+      background: orange;
+      border-radius: 50%;
+      position: absolute;
+      top: 13px;
+      left: 13px;
+    }
+
+    @keyframes float {
+      from { transform: translateY(100vh) rotate(0deg); }
+      to { transform: translateY(-10vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Mensaje superior -->
+  <h1>🌻 Mi princesa te amo  🌼</h1>
+
+  <!-- Imagen personalizada -->
+  <img class="custom-image" src="Photo.jpeg" alt="Imagen especial">
+
+  <!-- Audio con controles -->
+  <div class="audio-player">
+    <audio controls>
+      <source src="Flores.mp3" type="audio/mpeg">
+      Tu navegador no soporta audio.
+    </audio>
+  </div>
+
+  <!-- Generación de flores -->
+  <script>
+    const numFlores = 40; // cantidad de flores
+    for (let i = 0; i < numFlores; i++) {
+      const flower = document.createElement("div");
+      flower.classList.add("flower");
+
+      // pétalos
+      for (let j = 0; j < 6; j++) {
+        const petal = document.createElement("div");
+        petal.classList.add("petal");
+        flower.appendChild(petal);
+      }
+
+      // centro
+      const center = document.createElement("div");
+      center.classList.add("center");
+      flower.appendChild(center);
+
+      // posición aleatoria
+      flower.style.left = Math.random() * 100 + "vw";
+      flower.style.animationDuration = (5 + Math.random() * 10) + "s";
+      flower.style.animationDelay = Math.random() * 5 + "s";
+
+      document.body.appendChild(flower);
+    }
+  </script>
+</body>
+</html>
